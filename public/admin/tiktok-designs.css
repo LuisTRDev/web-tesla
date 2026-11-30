@@ -1,0 +1,67 @@
+﻿/* Diseños compartidos por la galería y la vista previa del panel. */
+.tiktok-design { border-radius: 28px; }
+.tiktok-design--campus {
+  background: radial-gradient(ellipse at 95% 0%, rgb(var(--c-arco, 169 173 255) / .18), transparent 40%), linear-gradient(140deg, rgb(var(--c-noche-700, 29 37 88)), rgb(var(--c-noche-900, 7 10 28)) 75%) !important;
+  border: 1px solid rgb(var(--c-arco, 169 173 255) / .24);
+}
+.tiktok-design--campus .tiktok-header {
+  padding: 1.25rem;
+  border: 1px solid rgb(var(--c-arco, 169 173 255) / .22);
+  border-radius: 20px;
+  background: rgb(255 255 255 / .05);
+}
+.tiktok-design--campus .tiktok-identity h2 { color: white; }
+.tiktok-design--campus .tiktok-follow {
+  background: rgb(var(--c-filamento, 255 182 39));
+  color: rgb(var(--c-noche, 13 18 48));
+  box-shadow: 0 4px 20px rgb(var(--c-filamento, 255 182 39) / .2);
+}
+.tiktok-design--campus .tiktok-card {
+  border: 1px solid rgb(var(--c-arco, 169 173 255) / .35);
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgb(0 0 0 / .25);
+}
+.tiktok-design--energia {
+  background: radial-gradient(circle at 95% 0%, #9c302d 0, transparent 42%), linear-gradient(125deg, #121a4c, #080b22) !important;
+  border: 1px solid #e54b42;
+}
+.tiktok-design--energia .tiktok-header { border-bottom: 2px solid #ffb627; }
+.tiktok-design--energia .tiktok-identity h2 { font-style: italic; text-transform: uppercase; letter-spacing: -.04em; }
+.tiktok-design--energia .tiktok-follow { background: #ffb627; border-radius: 8px; }
+.tiktok-design--energia .tiktok-card { border: 2px solid #ffb627; border-radius: 8px; }
+.tiktok-design--editorial {
+  background: radial-gradient(ellipse at 0% 0%, rgb(var(--c-rojo, 224 60 38) / .18), transparent 42%), linear-gradient(135deg, rgb(var(--c-noche-800, 20 26 66)), rgb(var(--c-noche-900, 7 10 28)) 80%) !important;
+  border: 1px solid rgb(255 255 255 / .14);
+}
+.tiktok-design--editorial .tiktok-header {
+  position: relative;
+  padding: 1.25rem 0 1.5rem 1.25rem;
+  border-bottom: 1px solid rgb(255 255 255 / .14);
+}
+.tiktok-design--editorial .tiktok-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  bottom: 1.5rem;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(rgb(var(--c-rojo, 224 60 38)), rgb(var(--c-filamento, 255 182 39)));
+}
+.tiktok-design--editorial .tiktok-identity h2 { color: white; letter-spacing: -.035em; }
+.tiktok-design--editorial .tiktok-follow {
+  background: transparent;
+  color: white;
+  border: 1px solid rgb(var(--c-filamento, 255 182 39) / .8);
+}
+.tiktok-design--editorial .tiktok-follow:hover { background: rgb(var(--c-filamento, 255 182 39)); color: rgb(var(--c-noche, 13 18 48)); }
+.tiktok-design--editorial .tiktok-card {
+  border: 1px solid rgb(255 255 255 / .2);
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgb(0 0 0 / .28);
+}
+@media (min-width: 768px) {
+  .tiktok-design--editorial .tiktok-header { display: flex; align-items: flex-end; justify-content: space-between; }
+  .tiktok-design--editorial .tiktok-identity h2 { font-size: 2.1rem; }
+  .tiktok-design--energia .tiktok-card:nth-child(even) { margin-top: 12px; }
+}

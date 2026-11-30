@@ -5,6 +5,10 @@ import type { TikTokStats } from "@/types";
 const content = rec(raw);
 const count = (value: unknown): number | null => typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
 
+export type TikTokDesign = "institucional" | "campus" | "energia" | "editorial";
+const designs: TikTokDesign[] = ["institucional", "campus", "energia", "editorial"];
+export const tiktokDesign: TikTokDesign = designs.includes(content.design as TikTokDesign) ? content.design as TikTokDesign : "institucional";
+
 export const tiktokStats: TikTokStats = { followers: count(content.followers), likes: count(content.likes) };
 
 /** Solo se admiten enlaces completos a publicaciones de la cuenta oficial. */

@@ -1,3 +1,4 @@
+import "@/public/admin/tiktok-designs.css";
 import type { Metadata, Viewport } from "next";
 import { fontPairs } from "@/app/fonts";
 import type { CSSProperties, ReactNode } from "react";

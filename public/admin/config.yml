@@ -571,6 +571,7 @@ collections:
         label: Videos de TikTok
         file: content/tiktok.json
         fields:
+          - { label: Diseño de la sección, name: design, widget: select, default: institucional, options: [{ label: Institucional, value: institucional }, { label: Campus luminoso, value: campus }, { label: Energía Tesla, value: energia }, { label: Revista escolar, value: editorial }], hint: 'Elige un diseño y revisa el resultado en la vista previa. Se aplicará al publicar.' }
           - { label: Seguidores, name: followers, widget: number, value_type: int, min: 0, required: false, hint: 'Escribe la cantidad que aparece en TikTok. No se actualiza automáticamente; deja vacío para ocultarla.' }
           - { label: Me gusta, name: likes, widget: number, value_type: int, min: 0, required: false, hint: 'Escribe el total que aparece en TikTok. No se actualiza automáticamente; deja vacío para ocultarlo.' }
           - label: Videos de TikTok

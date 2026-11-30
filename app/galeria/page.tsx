@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import GalleryExplorer from "@/components/gallery/GalleryExplorer";
 import GalleryStories from "@/components/gallery/GalleryStories";
 import TikTokCarousel from "@/components/gallery/TikTokCarousel";
-import { tiktokStats, tiktokVideos } from "@/data/tiktok";
+import { tiktokDesign, tiktokStats, tiktokVideos } from "@/data/tiktok";
 import ModuleHeader from "@/components/ui/ModuleHeader";
 import NextModule from "@/components/ui/NextModule";
 import { getModule } from "@/data/modules";
@@ -31,7 +31,7 @@ export default async function GalleryPage() {
               <span aria-hidden="true" className="text-2xl text-filamento">→</span>
             </a>
           )}
-          <TikTokCarousel videos={tiktokVideos} stats={tiktokStats} profile="https://www.tiktok.com/@colegio.tesla.canete" />
+          <TikTokCarousel design={tiktokDesign} videos={tiktokVideos} stats={tiktokStats} profile="https://www.tiktok.com/@colegio.tesla.canete" />
           <GalleryStories events={events} />
           <GalleryExplorer events={events} />
         </div>
