@@ -1,5 +1,11 @@
 # Guía del panel de edición
 
+### Videos de TikTok en la galería
+
+En **Galería de fotos → Videos de TikTok**, añade un video y pega el enlace completo de una publicación pública de `@colegio.tesla.canete` (debe contener `/video/` y el número del video). Los enlaces cortos de compartir no son compatibles: abre el video en TikTok y copia la dirección completa del navegador. Arrastra los videos para ordenarlos y publica los cambios. Si la lista está vacía, la sección no aparece. TikTok proporciona las vistas previas; si no carga o un video deja de estar disponible, la vista previa puede no mostrarse, aunque el enlace sigue visible.
+
+En el mismo formulario puedes actualizar **Seguidores** y **Me gusta** con las cifras del perfil de TikTok. Se actualizan manualmente; deja un campo vacío si no quieres mostrarlo.
+
 Con este panel puedes cambiar los textos, las fotos y los datos de la web del colegio sin saber de programación.
 Lo que publiques aparece en la web en **1 o 2 minutos**.
 

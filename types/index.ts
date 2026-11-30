@@ -272,6 +272,11 @@ export interface SchoolDocument {
   featured: boolean;
 }
 
+export interface TikTokStats {
+  followers: number | null;
+  likes: number | null;
+}
+
 export interface ExtraPage {
   slug: string;
   title: string;

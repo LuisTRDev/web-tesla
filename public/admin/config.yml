@@ -567,6 +567,25 @@ collections:
                   - { label: Imagen de vista previa del video, name: thumbnail, widget: image, required: false }
                   - { label: Descripción breve, name: caption, widget: string, required: false }
 
+      - name: tiktok
+        label: Videos de TikTok
+        file: content/tiktok.json
+        fields:
+          - { label: Seguidores, name: followers, widget: number, value_type: int, min: 0, required: false, hint: 'Escribe la cantidad que aparece en TikTok. No se actualiza automáticamente; deja vacío para ocultarla.' }
+          - { label: Me gusta, name: likes, widget: number, value_type: int, min: 0, required: false, hint: 'Escribe el total que aparece en TikTok. No se actualiza automáticamente; deja vacío para ocultarlo.' }
+          - label: Videos de TikTok
+            name: items
+            widget: list
+            required: false
+            summary: '{{fields.url}}'
+            hint: 'Pega enlaces completos de los videos públicos de @colegio.tesla.canete. Arrastra para ordenarlos. La vista previa la muestra TikTok.'
+            fields:
+              - label: Enlace del video
+                name: url
+                widget: string
+                hint: 'Ejemplo: https://www.tiktok.com/@colegio.tesla.canete/video/1234567890123456789. Abre el video y copia su enlace completo.'
+                pattern: ['^https://(www\.)?tiktok\.com/@colegio\.tesla\.canete/video/[0-9]+([/?#].*)?$', 'Pega el enlace completo del video de la cuenta oficial; no uses enlaces cortos.']
+
       - name: recorrido
         label: Recorrido virtual 360°
         file: content/recorrido.json

@@ -436,6 +436,43 @@
     ]);
   });
 
+  /* ───────── Videos de TikTok ───────── */
+  CMS.registerPreviewTemplate("tiktok", function (props) {
+    var d = data(props);
+    var videos = arr(d.items).map(function (item, index) {
+      var match = /^https:\/\/(?:www\.)?tiktok\.com\/@colegio\.tesla\.canete\/video\/(\d+)(?:[/?#].*)?$/i.exec(String((item || {}).url || "").trim());
+      return match ? { id: match[1], index: index } : null;
+    }).filter(Boolean);
+    return Frame([
+      Note("Videos de TikTok en Galería"),
+      h("section", { key: "section", className: "bg-noche-900 p-5 text-white" }, [
+        h("div", { key: "header", className: "mb-5 rounded-2xl border border-white/15 bg-noche-800 p-5" }, [
+          h("div", { key: "identity", className: "flex items-center gap-4" }, [
+            h("img", { key: "logo", src: "/images/logo-escudo.png", alt: "", className: "h-16 w-16 rounded-2xl bg-white p-2 object-contain" }),
+            h("div", { key: "text" }, [
+              h("p", { key: "kicker", className: "text-xs font-bold uppercase tracking-wider text-filamento" }, "Nuestra comunidad · Cañete"),
+              h("h2", { key: "title", className: "font-display text-2xl font-bold" }, "La vida Tesla en TikTok"),
+              h("p", { key: "profile", className: "mt-1 text-sm text-white/70" }, "@colegio.tesla.canete"),
+            ]),
+          ]),
+          h("div", { key: "stats", className: "mt-4 flex gap-6" }, [
+            typeof d.followers === "number" && Number.isSafeInteger(d.followers) && d.followers >= 0 ? h("div", F(["Seguidores"], { key: "followers" }), [h("strong", { key: "number", className: "block text-xl" }, d.followers.toLocaleString("es-PE")), h("span", { key: "label", className: "text-sm text-white/70" }, "Seguidores")]) : null,
+            typeof d.likes === "number" && Number.isSafeInteger(d.likes) && d.likes >= 0 ? h("div", F(["Me gusta"], { key: "likes" }), [h("strong", { key: "number", className: "block text-xl" }, d.likes.toLocaleString("es-PE")), h("span", { key: "label", className: "text-sm text-white/70" }, "Me gusta")]) : null,
+          ]),
+          h("span", { key: "follow", className: "mt-4 inline-block rounded-full bg-filamento px-5 py-2 font-semibold text-noche" }, "Seguir en TikTok"),
+        ]),
+        h("p", { key: "moments", className: "text-xs font-bold uppercase tracking-wider text-filamento" }, "Momentos que nos unen"),
+        h("p", { key: "intro", className: "mb-4 mt-1 text-sm text-white/70" }, "Descubre las experiencias de nuestra comunidad."),
+        videos.length ? h("div", { key: "videos", className: "flex gap-4 overflow-x-auto pb-2" }, videos.map(function (video) {
+          return h("div", F(["Videos de TikTok", video.index, "Enlace del video"], { key: video.index, className: "relative aspect-[9/16] w-[220px] shrink-0 overflow-hidden rounded-2xl bg-noche-700" }), [
+            h("iframe", { key: "frame", title: "Vista previa del video de TikTok", src: "https://www.tiktok.com/player/v1/" + video.id + "?controls=0&description=0&music_info=0", loading: "lazy", tabIndex: -1, className: "pointer-events-none absolute inset-0 h-full w-full border-0" }),
+            h("span", { key: "play", className: "absolute inset-0 flex items-center justify-center text-3xl text-white" }, "▶"),
+          ]);
+        })) : h("p", { key: "empty", className: "text-sm text-white/75" }, "Agrega un enlace completo de un video para verlo aquí. La sección se oculta si no hay videos."),
+      ]),
+    ]);
+  });
+
   /* ───────── Noticias (una publicación) ───────── */
   CMS.registerPreviewTemplate("noticias", function (props) {
     var d = data(props);

@@ -255,3 +255,60 @@ Se probó **en el panel real** (Decap con `npm run panel`, Edge controlado por s
 - Se creó **`CLAUDE.md`** con la guía para trabajar en el proyecto: comandos, mapa, trampas conocidas (CRLF, sangría de `config.yml`, `next/font`, plantillas con JS, UTF-8 en QR, `MutationObserver` en Decap), cómo probar el panel real y la preferencia de no añadir coautor en los commits.
 - Verificación final: `tsc`, `npm run check:panel`, `npm run test:qr` y `npm run build` sin errores.
 - **Pendiente técnico (para la próxima sesión):** probar todo en celulares reales (web, panel, `/escanear`, QR impresos); probar `editorial_workflow` contra GitHub real; servir Decap desde la propia web (hoy depende de unpkg); configurar `NETLIFY_BUILD_HOOK` para las publicaciones programadas; las opciones no hechas de la lista de personalización (constructor de bloques, ocultar secciones por página, duplicar, importar CSV, restaurar versiones, pruebas A/B, generador de piezas, avisos por correo al publicar).
+
+## 2026-11-30 · Revisión general
+
+- Se revisaron la estructura, la configuración, los pendientes y las dependencias. Pasaron lint, typecheck, check:panel, test:qr y build.
+- npm audit --omit=dev señaló vulnerabilidades en Next.js y PostCSS; su aplicación real depende de la configuración y el entorno de publicación. npm propone una actualización mayor de Next.js.
+- La ruta de campaña depende del año editable, pero la carpeta está fijada en admision-2027; al cambiar el año hay que adaptar la ruta.
+- No se probó la web ni el panel en navegador o celular, ni el despliegue real. Siguen pendientes los datos y materiales indicados en PENDIENTES_COLEGIO.md.
+
+
+## 2026-11-30 · Carrusel de TikTok en Galería
+
+- Se añadió un carrusel de publicaciones de @colegio.tesla.canete y el formulario Galería → Videos de TikTok. Se pega el enlace completo de cada video; los enlaces cortos no se admiten. La sección se oculta sin videos.
+- TikTok muestra la vista previa mediante su reproductor oficial; cada tarjeta abre el video en TikTok. La respuesta oEmbed probada no incluía una portada independiente. No se añadieron videos reales.
+- Pasaron typecheck, lint, check:panel y build. En Edge se abrió la galería a 390 px con un ID público de prueba: se mostró la vista previa. Se abrió el panel local y se añadió un campo sin publicar. Se restauró el contenido de prueba y se detuvieron los servidores.
+- Pendiente: probar con enlaces reales del colegio, publicación completa desde el panel, funcionamiento en celular físico y disponibilidad del reproductor en otros navegadores.
+
+
+## 2026-11-30 · Error de hidratación en Galería
+
+- Se corrigió un selector CSS de las historias que React serializaba de forma distinta en servidor y navegador, independiente de TikTok.
+- Pasaron typecheck, check:panel y build aislado. Se abrió Galería en Edge sin errores, pero no se probó con historias visibles porque los datos locales no las mostraban. No se modificaron los videos ni los eventos.
+
+
+## 2026-11-30 · Vista previa de TikTok
+
+- Se añadió una vista previa propia al formulario Videos de TikTok. La lista local estaba vacía y se recuperó el enlace visible en la captura del usuario, sin sobrescribir otros videos.
+- Probado en Edge: Galería muestra el carrusel y TikTok carga la vista previa del video real; el panel muestra la vista previa. Pasaron typecheck, lint, check:panel y build aislado. Se dejó iniciado el servidor local de Decap para que el usuario pueda continuar sus pruebas.
+
+
+## 2026-11-30 · Seguidores y me gusta de TikTok
+
+- Se añadieron al panel y a la cabecera del carrusel las cifras editables de seguidores y me gusta, con los valores de la captura: 359 y 1991. Se pueden ocultar dejando el campo vacío; no se actualizan automáticamente.
+- Pasaron typecheck, lint, check:panel y build aislado. En Edge se verificaron la galería a 390 y 1280 px y los campos y vista previa del panel, sin modificar el video guardado. No se probó la publicación de un cambio ni un celular físico.
+
+
+## 2026-11-30 · Identidad y movimiento del carrusel de TikTok
+
+- Se rediseñó el carrusel con el escudo, colores del colegio y textos de comunidad. Con varios videos que no caben, avanza cada seis segundos y vuelve al inicio; admite arrastre, flechas y pausa. Respeta movimiento reducido y no se desplaza si no hay desbordamiento.
+- Pasaron typecheck, lint, check:panel y build aislado. En Edge se probó con seis videos de prueba sin modificar el contenido: avance automático, regreso al inicio, pausa, flechas, arrastre con ratón y movimiento reducido. Falta comprobar con varios videos reales y en un celular físico.
+
+
+## 2026-11-30 · Videos repetidos y vista previa de TikTok
+
+- Se corrigió el filtrado que descartaba enlaces repetidos y se actualizó la vista previa del panel al diseño de la galería. Se cambió la versión del archivo de vista previa para facilitar su actualización en el navegador.
+- Pasaron typecheck, lint, check:panel y build aislado; se abrió el panel local en Edge y se comprobó la nueva vista previa. En content/tiktok.json solo estaba el primer video: no se sobreescribió el archivo ni se copiaron entradas de la captura. Falta verificar que el usuario publique su lista desde el mismo panel local.
+
+
+## 2026-11-30 · Avance automático del carrusel
+
+- El avance se detenía al colocar el cursor en cualquier parte de la sección. Ahora continúa con el cursor encima, avanza cada cuatro segundos y se pausa al arrastrar, al navegar con teclado o al pulsar Pausar; respeta movimiento reducido.
+- Probado en Edge con los seis videos reales: avanzó con el cursor encima y el botón Pausar lo detuvo. Pasaron typecheck, lint, check:panel y build aislado. No se probó en un celular físico.
+
+
+## 2026-11-30 · Preparación para publicar
+
+- Se prepararon para main el carrusel de TikTok, su panel y vista previa, las cifras y los videos cargados, y la corrección de hidratación de las historias.
+- Pasaron typecheck, check:panel, lint y build aislado. Las comprobaciones anteriores en Edge cubren galería, panel y desplazamiento; no se probó en un celular físico ni el despliegue de Netlify.

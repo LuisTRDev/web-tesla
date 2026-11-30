@@ -167,7 +167,7 @@ export default function GalleryStories({ events }: { events: GalleryEvent[] }) {
         @keyframes storyIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
         .story-bar{animation:storyBar ${SLIDE_MS}ms linear forwards}
         .story-in{animation:storyIn .45s ease both}
-        [aria-modal="true"]:active .story-bar{animation-play-state:paused}
+        [aria-modal=true]:active .story-bar{animation-play-state:paused}
         @media (prefers-reduced-motion:reduce){.story-in{animation:none}}
       `}</style>
     </div>

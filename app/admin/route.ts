@@ -31,7 +31,7 @@ const html = `<!doctype html>
     <script src="https://unpkg.com/decap-cms@${DECAP_VERSION}/dist/decap-cms.js"></script>
     <script src="/admin/panel-config.js"></script>
     <script src="/admin/drive-picker.js"></script>
-    <script src="/admin/previews.js"></script>
+    <script src="/admin/previews.js?v=2"></script>
     <script src="/admin/secciones.js"></script>
     <script src="/admin/panel-ui.js"></script>
     <script src="/admin/tutoriales.js"></script>

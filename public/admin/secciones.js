@@ -64,6 +64,7 @@ window.TESLA = (function () {
       desc: "Los eventos del colegio con sus fotos y videos, ordenados por fecha.",
       cards: [
         { file: "gallery", icon: "🖼️", title: "Eventos de la galería", desc: "Cada evento con su fecha, portada, fotos y videos.", chips: ["Evento", "Fecha", "Fotos", "Videos"], web: "/galeria" },
+        { file: "tiktok", icon: "🎬", title: "Videos de TikTok", desc: "Elige qué videos de TikTok aparecen en la galería.", chips: ["Enlaces", "Videos"], web: "/galeria" },
         { file: "recorrido", icon: "🌐", title: "Recorrido virtual 360°", desc: "Fotos panorámicas para pasear por el colegio desde la web.", chips: ["Lugares", "Foto 360°"], web: "/recorrido" },
       ],
     },
@@ -122,6 +123,7 @@ window.TESLA = (function () {
     ] },
     { id: "galeria", icon: "🖼️", title: "Galería", url: "/galeria", edits: [
       { label: "Eventos, fotos y videos", to: "galeria/entries/gallery" },
+      { label: "Videos de TikTok", to: "galeria/entries/tiktok" },
       { label: "Recorrido virtual 360°", to: "galeria/entries/recorrido" },
     ] },
     { id: "noticias", icon: "📰", title: "Noticias", url: "/noticias", edits: [
@@ -284,7 +286,7 @@ window.TESLA = (function () {
     "colegio/settings": "/", "paginas/banner": "/", "paginas/pages": "/admision-2027", "paginas/modules": "/nosotros",
     "nosotros/philosophy": "/nosotros", "nosotros/team": "/nosotros", "nosotros/achievements": "/nosotros", "nosotros/testimonials": "/nosotros",
     "propuesta/pillars": "/propuesta", "propuesta/levels": "/niveles", "propuesta/activities": "/actividades", "propuesta/experience": "/nosotros",
-    "admision/admission": "/admision", "admision/faq": "/admision", "galeria/gallery": "/galeria", "galeria/recorrido": "/recorrido", noticias: "/noticias",
+    "admision/admission": "/admision", "admision/faq": "/admision", "galeria/gallery": "/galeria", "galeria/tiktok": "/galeria", "galeria/recorrido": "/recorrido", noticias: "/noticias",
     calendario: "/calendario", "documentos/documentos": "/documentos", "personalizar/portada": "/", "personalizar/navegacion": "/", "personalizar/apariencia": "/",
   };
 
@@ -293,7 +295,7 @@ window.TESLA = (function () {
     "content/settings.json": "Datos del colegio", "content/banner.json": "Avisos sobre el menú", "content/documentos.json": "Documentos", "content/portada.json": "Orden de la portada", "content/navegacion.json": "Menú y pie de página", "content/apariencia.json": "Colores y efectos", "content/pages.json": "Portada y campaña", "content/modules.json": "Títulos de las páginas",
     "content/philosophy.json": "Quiénes somos", "content/team.json": "Equipo", "content/achievements.json": "Logros", "content/testimonials.json": "Testimonios",
     "content/pillars.json": "Pilares", "content/levels.json": "Niveles", "content/activities.json": "Actividades", "content/experience.json": "Así se vive",
-    "content/admission.json": "Admisión", "content/faq.json": "Preguntas frecuentes", "content/gallery.json": "Galería",
+    "content/admission.json": "Admisión", "content/faq.json": "Preguntas frecuentes", "content/gallery.json": "Galería", "content/tiktok.json": "Videos de TikTok",
   };
 
   return { sections: sections, pages: pages, search: search, tabs: tabs, examples: examples, entryWeb: entryWeb, fileNames: fileNames, advanced: advanced, limits: limits, helpFor: helpFor, base: E };
